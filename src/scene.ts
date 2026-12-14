@@ -204,7 +204,8 @@ const KEYS: Keyframe[] = [
   { p: 0.34, pos: new THREE.Vector3(0.8, 2.9, 13.5), look: new THREE.Vector3(0, 4.8, -15), moon: 0.62, exposure: 1.04 },
   { p: 0.52, pos: new THREE.Vector3(0, 2.1, 9.6), look: new THREE.Vector3(0, 6.2, -16), moon: 0.45, exposure: 1.02 },
   { p: 0.68, pos: new THREE.Vector3(0, 2.4, 1.5), look: new THREE.Vector3(0, 6.8, -16), moon: 0.55, exposure: 1.05 },
-  { p: 0.84, pos: new THREE.Vector3(0, 1.7, -0.4), look: new THREE.Vector3(0, 7.4, -16), moon: 0.85, exposure: 1.1 },
+  { p: 0.84, pos: new THREE.Vector3(0, 1.55, 3.4), look: new THREE.Vector3(0, 6.9, -16), moon: 0.85, exposure: 1.08 },
+  { p: 0.93, pos: new THREE.Vector3(0, 3.2, 10.5), look: new THREE.Vector3(0, 4.8, -14), moon: 0.62, exposure: 0.86 },
   { p: 1.0, pos: new THREE.Vector3(0, 4.4, 15), look: new THREE.Vector3(0, 4.2, -14), moon: 0.5, exposure: 0.68 },
 ]
 
@@ -642,7 +643,7 @@ export function initScene(canvas: HTMLCanvasElement): (() => void) | null {
   /* ---------- falling maple leaves + petals ---------- */
   const leafCount = lowPower ? 130 : 260
   const leaves = new THREE.InstancedMesh(
-    new THREE.PlaneGeometry(0.3, 0.3),
+    new THREE.PlaneGeometry(0.24, 0.24),
     new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, opacity: 0.95, map: leafTexture(), alphaTest: 0.35 }),
     leafCount,
   )
@@ -651,7 +652,7 @@ export function initScene(canvas: HTMLCanvasElement): (() => void) | null {
     fall: rr(0.35, 0.85), sway: rr(0.6, 1.6), phase: rand() * Math.PI * 2,
     spin: rr(0.8, 2.6),
   }))
-  const leafColors = [new THREE.Color(0xc23a26), new THREE.Color(0xe8a0a8), new THREE.Color(0xa82c1a), new THREE.Color(0xf0c0b8)]
+  const leafColors = [new THREE.Color(0xc23a26), new THREE.Color(0xc97a84), new THREE.Color(0xa82c1a), new THREE.Color(0xd98a92)]
   for (let i = 0; i < leafCount; i++) {
     leaves.setColorAt(i, leafColors[Math.floor(rand() * leafColors.length)])
   }

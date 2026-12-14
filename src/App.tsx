@@ -318,7 +318,7 @@ function Stat({ value, suffix, label }: { value: number | null; suffix: string; 
         }
         const start = performance.now()
         const step = (now: number) => {
-          const t = Math.min((now - start) / 1400, 1)
+          const t = Math.min(Math.max((now - start) / 1400, 0), 1)
           const eased = 1 - Math.pow(1 - t, 3)
           setShown(String(Math.round(value * eased)).padStart(2, '0'))
           if (t < 1) raf = requestAnimationFrame(step)
@@ -424,7 +424,7 @@ export default function App() {
           }
         }
       },
-      { threshold: 0.16, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -4% 0px' },
     )
     document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 

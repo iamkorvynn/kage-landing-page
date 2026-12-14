@@ -854,13 +854,13 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 /* ---------- footer ---------- */
 .site-footer {
   position: relative;
-  padding: clamp(110px, 16vh, 180px) var(--pad-x) 0;
+  padding: clamp(110px, 16vh, 180px) var(--pad-x) 92px;
   overflow: hidden;
 }
 .footer-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 7, 10, 0.3) 0%, rgba(5, 7, 10, 0.82) 38%, rgba(4, 5, 7, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(5, 7, 10, 0.58) 0%, rgba(5, 7, 10, 0.88) 36%, rgba(4, 5, 7, 0.97) 100%);
 }
 .footer-inner {
   position: relative;
